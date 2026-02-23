@@ -38,26 +38,3 @@ export const getSkillMatches = async (userSkills: Skill[], gigs: Gig[]): Promise
     return [];
   }
 };
-
-export const chatWithAssistant = async (message: string): Promise<string> => {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return "I'm sorry, but my AI brain is currently disconnected (API Key not configured). Please check the environment settings.";
-  }
-
-  const ai = new GoogleGenAI({ apiKey });
-  const chat = ai.chats.create({
-    model: 'gemini-3-flash-preview',
-    config: {
-      systemInstruction: "You are 'SkillChain Sahayak', an AI assistant for SkillChain Bharat. Your goal is to help local gig workers in India understand how to use the app. Explain that SkillChain uses blockchain to verify skills, Aadhaar for KYC, and an escrow system for safe payments. Be helpful, concise, and use a friendly tone. You can answer in English or the user's local language if they ask.",
-    },
-  });
-
-  try {
-    const response = await chat.sendMessage({ message });
-    return response.text || "I'm sorry, I couldn't process that.";
-  } catch (error) {
-    console.error("Gemini chat failed", error);
-    return "Connection error. Please try again later.";
-  }
-};
